@@ -620,3 +620,4 @@ System.out.println("\nDaily check-in successful!");
 System.out.println("Your current streak: " + streak + " days");
 System.out.println("Keep building healthy habits!");
 }
+//
