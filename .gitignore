@@ -1,4 +1,1 @@
-class WorkoutPlan extends FitnessPlan {
-private String accessibility;
-private String experience;
-public WorkoutPlan(String accessibility, String experience) 
+
