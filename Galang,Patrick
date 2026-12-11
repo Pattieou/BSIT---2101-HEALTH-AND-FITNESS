@@ -1,0 +1,151 @@
+import java.io.*;
+import java.time.LocalDate;
+import java.util.*;
+
+// 1. ABSTRACT CLASS - ABSTRACTION
+abstract class FitnessPlan {
+public abstract void displayPlan();
+}
+
+// 2.  USER PROFILE - ENCAPSULATION 
+class userProfile {
+private String name;
+private int age;
+private doublee height; // cm
+private double weight // kg
+private boolean male;
+private boolean activityMultiplier;
+public UserProfile(String name, int age, double height, double weight)
+{
+this(name, age, height, weight, true, 1.375);
+}
+Public UserProfile {
+private String name;
+private int age;
+private double height;
+private double weight;
+private boolean male;
+private double activityMultiplier;
+public UserProfile(String name, int age, double height, double weight)
+}
+this(name, age, height, weight, true, 1.375);
+}
+public UserProfile
+String name,
+int age,
+double height,
+double weight,
+boolean male,
+double activityMultiplier) {
+this.name = name;
+this.age = age;
+this.height = height;
+this.weight = weight;
+this.male = male;
+this.activityMultiplier = activityMultiplier;
+}
+public String getName() {
+return name;
+}
+public String getAge() {
+return age;
+}
+public String getHeight() {
+return Height;
+}
+public double getWeight() {
+return weight;
+}
+public boolean isMale() {
+this.male = male;
+}
+public double getActivityMultiplier() {
+return activityMuliplier;
+}
+public void setHeight(double height) {
+this.height = height;
+}
+public void setWeight(double weight) {
+this.weight = weight;
+}
+public void setMale(boolean male) {
+this.male = male;
+}
+public void setActivityMultiplier(double activityMultiplier) {
+this.activityMultiplier = activityMultiplier;
+}
+// Height is entered in cm
+public double calculateBMI() {
+double heightMeters = height / 100.0;
+return weight / (heightMeters * heightMeters);
+}
+public double calculateRestingCalories() {
+double sexOffset = male ? 5.0 : -161.0;
+return (10.0 * weight) + (6.25 * height) - (5.0 * age) + sexOffset;
+}
+public double calculateMaintenanceCalories() {
+return calculateRestingCalories() * activityMultiplier;
+}
+}
+3. BMI CATEGORY CLASSES - INHERITANCE & POLYMORPHISM
+abstract class BMICatergoryPlan extends FitnessPlan {
+protected final String CategoryLabel;
+protected final UserProfile profile;
+protected final final String [][] exerciseBlocks;
+protected BmiCategoryPlan(
+String categoryLabel,
+UserProfile profile,
+String[][] exerciseBlocks) {
+this.categoryLabel = categoryLabel;
+this.profile = profile;
+this.exerciseBlocks = exerciseBlocks;
+}
+protected double applyCalorieFloor(double targetCalories) {
+double sexFLoor = profile.isMale() ? 1500.0 : 1200.0;
+double safeFLoor = Math.max(sexFLoor,
+profile.calculateRestingCalories());
+return Math.max (targetCalories, safeFloor);
+}
+public abstract double getGoalCalories();
+public double getProteinGrams() {
+return profile.getWeight() * 1.6;
+}
+public double getFatGrams() {
+return (getGoalCalories() * 0.28 / 9.0;
+}
+public double getCarbGrams() {
+double remainingKcal = Math.max(
+0.0,
+get GoalCalories() - (getProteinGrams() * 4.0) - (getFatGrams() * 9.0));
+return remainingKcal / 4.0;
+}
+@Override
+public void displayPlan() {
+System.out.println("\n========== BMI CATEGORY & CALORIE GUIDE ==========")
+System.out.printf( "Category: %s | BMI: %.2f%n",categoryLabel,profile.calculateBMI());
+System.out.printf( "Resting Burn: %.0f kcal | Maintenance: %.0f kcal | Goal Intake: %.0f kcal%n", profile.calculateRestingCalories(),profile.calculateMaintenanceCalories(),getGoalCalories());
+System.out.printf("Approx. Daily Macros -> Protein: %.0fg | Fat: %.0fg | Carbs: %.0fg%n", getProteinGrams(),getFatGrams(),getCarbGrams());
+System.out.println("\nRecommended Exercises & Stretches:");
+for (String[] block : exerciseBlocks) {
+System.out.println(block[0]);
+System.out.println("- " + block[1]);
+}
+System.out.println("==================================================\n");
+}
+ public static BmiCategoryPlan fromUser(UserProfile user) {
+ double bmi = user.calculateBMI();
+if (bmi < 18.5) {
+return new UnderweightPlan(user);
+} else if (bmi < 25.0) {
+            return new HealthyWeightPlan(user);
+} else if (bmi < 30.0) {
+            return new OverweightPlan(user);
+} else if (bmi < 35.0) {
+            return new ObesityClass1Plan(user);
+} else if (bmi < 40.0) {
+            return new ObesityClass2Plan(user);
+} else {
+return new SevereObesityClass3Plan(user);
+}
+}
+}
