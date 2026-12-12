@@ -620,4 +620,233 @@ System.out.println("\nDaily check-in successful!");
 System.out.println("Your current streak: " + streak + " days");
 System.out.println("Keep building healthy habits!");
 }
-//
+public static void calculateBMI(){
+double bmi = user.calculateBMI();
+bmiHistory.add(new BMIRecord(bmi));
+System.out.println("n/========== BMI RESULT ===========");
+System.out.println("Name: " + user.getName());
+System.out.printf("Your BMI: %.2f%n, bmii");
+if ( user.getAge() <18){
+System.out.println("BMI interpretation requires age-- and sex- specific growth charts");
+} else {
+System.out.println("Adult BMI is a screening measure, not a diagnosis.");
+}
+System.out.println("BMI recorded successfully!");
+if (bmiHistory.size() > 1 ) {
+double previousBMI = bmiHistory.get(bmiHistory.size() - 2).getBMI();
+System.out.printf("Previoius BMI:  %.2f%n" , previousBMI);
+}
+System.out.printf("Latest BMI: %.2fn.%", bmi);
+System.out.println("Your progress has been recorded.");
+System.out.println("================================");
+}
+public static void bmiCategoryGuide() {
+FitnessPlan bmiPlan = BMICategoryPlan.fromUser(user);
+bmiPLan.displayPlan();
+}
+public static void updatedProfile(){
+System.out.println("\n========== UPDATE PROFILE ==========");
+System.out.print("Enter new height (cm): ");
+double height= input.nextDouble();
+System.out.print("Enter new weight (kg): ");
+double weight = input.nextDouble();
+input.nextLine();
+if (height <= || weight <= 0){
+System.out.println("Invalid height or weight.");
+return;
+}
+user.setHeight(height);
+user.setWeight(weight);
+calculateBMI();
+System.out.println("Profile updated successfully!");
+}
+public static void workoutRecommendation(){
+System.out.println("\n========== WORKOUT OPTIONS ==========");
+System.out.println("1. Home Workout);
+System.out.println("2. Gym Workout);
+System.out.println("3. Skip Workout);
+System.out.print("Choose your accessibility: ");
+int choice input.nextInt();
+input.nextLine();
+if (choice == 3){
+System.out.printlb("Workout recommendation skipped.");
+return;
+}
+if (choice != 1 && choice != 2){
+System.out.println("Invalid choice.");
+return;
+}
+String location = choice == 1? "Home" : "Gym";
+System.out.print("Experience ("Beginner/Intermediate): ");
+String experience = input.nextLine();
+Fitness plan = new WorkoutPlan(location, experience);
+plan.displayPlan();
+}
+public staticc void mealRecommendation() {
+String goal = "Healthy growth";
+if (user.getAge >= 18){
+System.out.println("\n========== CHOOSE YOUR MEAL GOAL ==========");
+System.out.println("1. Maintenance");
+System.out.println("2. Bluking/ Muscle Development");
+System.out.println("3. Cutting/ General Fitness");
+System.out.println("Choose your goal: ");
+int choice = input.nextInt();
+input.nextLine();
+switch (choice){
+case 1:
+goal = "Maintenance";
+break;
+case 2:
+goal = "Bulking";
+break;
+case 3:
+goal = "Cutting";
+break;
+default:
+System.out.println("Invalid choice");
+return;
+}
+} else {
+System.out.println("\nYour meal plan focuses on balanced nutrition nad healthy growth.");
+}
+FitnessPlan plan = new MealPlan(user.getAge(), goal);
+plan.displayPLan();
+System.out.println("\n========== PERSONALIZED FOOD SELECTION==========");
+System.out.println("Choose the foods available for you.");
+System.out.println("Available: rice, egg, chicken, banana, milk, oats");
+System.out.println("tuna, tofu, bread, yogurt, vegetables.");
+System.out.println("Enter 'done' when you finish selecting foods.");
+selectedFoods.clear();
+while(true){
+System.out.println("Enter food name ( or 'done'to finish): ");
+String food = input.nextLine().toLowerCase().trim();
+}
+if (food.equals("done")) break;
+if (foodDatabase.containsKey(food)){
+System.out.println("Enter number of servings: ")
+double servings = input.nextDouble();
+if (servings <= 0 ) {
+System.out.println("Please enter a valid serving amount: ");
+continue;
+}
+selectedFoods.put(food, selectedFood.getOrDefault(food, 0.0 + servings));
+System.out.println("Food added sucessfully!");
+} else {
+System.out.println("Food not found in data base. ");
+}
+}
+if (!selectedFood.isEmpty()){
+System.out.println("\n========== YOUR SELECTED MEALS ==========");
+for (String food : selectedFpopds.keySet()){
+System.out.println(food + " - " + selecetedFoods(food) + "serving(s)");
+}
+calculateNutrition();
+} else {
+System.out.println("\nNo food items were selected. ");
+}
+}
+public static void calculateNutrition() {
+double totalCalories = 0;
+double totalProtein = 0;
+double totalCarbs = 0;
+double totalFat = 0;
+for (String food : selectedFoods.keySet()) {
+NutritionInfo nutrition = foodDatabase.get(food);
+double servings = selectedFoods.get(food);
+totalCalories += nutrition.getCalories()* servings;
+totalProtein += nutrition.getProtein()* servings;
+totalCarbs += nutrition.getCarbohydrates()* servings;
+totalFats += nutrition.getFats()* servings;
+}
+System.out.println("\n========== NUTRITION RESULTS ==========");
+System.out.printf("Calories: %.2f kcal%n", totalCalories);
+System.out.printf("Protein: %.2f g%n", totalProtein);
+System.out.printf("Carbohydrates: %.2f g%n", totalCarbs);
+System.out.printf("Fats: %.2f g%n", totalFats);
+System.out.printf("These are appropriate estimates. " );
+System.out.printf("Actual nutrition varies by food and serving size." );
+System.out.println("=======================================")
+}
+public void showHistory(){
+System.out.println("\n========== BMI HISTORY ==========");
+if (bmiHistory.isEmpty()){
+System.out.println("No BMI records available.");
+} else {
+for (BMIRecord record: bmiHistory){
+System.out.printf("%s | BMI: %.2f%n", record.getDate(), record.getBMI());
+}
+}
+System.out.println("================================");
+}
+public static void main(Strings[] args){
+initializeFoodDatabase();
+loadStreak();
+System.out.println("======================================");
+System.out.println(" FLOW, GO, AND GROW");
+System.out.println(" Personalized Fitness and Nutrition");
+System.out.println("======================================");
+System.out.print("\nEnter your name: ");
+String name = input.nextLine();
+System.out.print("Enter your age: ");
+int age = input.nextInt();
+System.out.print("Enter your height: ");
+double height = input.nextDouble();
+System.out.print("Enter your weight: ");
+double weight = input.nextDouble();
+input.nextLine();
+if (age < 3 || age > 120 || height <= 0 || weight <= 0){
+System.out.println("Invalid profile information.");
+input.close();
+return
+}
+user = new UserProfile(name, age, height, weight);
+System.out.println("\nWelcome, " + user.getName() + "!");
+calculateBMI();
+int choice;
+do {
+System.out.println("\n========== MAIN MENU ==========");
+System.out.println("1. Calculate / Update BMI");
+System.out.println("2. Workout Suggestions");
+System.out.println("3. Meal Planner");
+System.out.println("4. Daily Streak Check-in");
+System.out.println("5. View BMI History");
+System.out.println("6. Update Profile");
+System.out.println("7. BMI Category & Calorie Plan (with Stretches)");
+System.out.println("8. Exit");
+System.out.println("===============================");
+System.out.print("Enter your choice: ");'
+choice = input.nextInt();
+input.nextLine();
+switch(choice){
+case 1:
+calculateBMI();
+break;
+case 2:
+workoutRecommendation();
+break;
+case 3:
+mealRecommendation();
+break;
+case 4:
+dailyCheckIn();
+break;
+case 5:
+showHistory();
+break;
+case 6:
+updateProfile();
+break;
+case 7:
+bmiCategoryGuide();
+break;
+case 8:
+System.out.println("\nThank you for using Flow, Go, and Grow!");
+System.out.println("Keep moving and growing!");
+break;
+default: 
+System.out.println("Invalid choice. Try again.");
+}
+} while (cjhoice != 8 );
+input close ();
+}
+}
