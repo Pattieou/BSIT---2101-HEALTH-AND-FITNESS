@@ -846,7 +846,7 @@ break;
 default: 
 System.out.println("Invalid choice. Try again.");
 }
-} while (cjhoice != 8 );
+} while (choice != 8 );
 input close ();
 }
 }
